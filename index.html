@@ -18,14 +18,14 @@
 </head>
 <body>
 <a class="skip" href="#games">Skip to our games</a>
-<canvas id="blocks" aria-hidden="true"></canvas>
 <header class="bar">
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="30" height="30">QuickSort Studios</a>
-  <nav aria-label="Main"><a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
-<section class="hero ink">
+<section class="hero">
+  <canvas id="blocks" aria-hidden="true"></canvas>
   <h1>QuickSort Studios</h1>
   <div class="wrap">
     <p class="big">We make games out of small, satisfying moves.</p>
@@ -33,24 +33,10 @@
   </div>
 </section>
 
-<section class="mess ink" id="studio">
-  <div class="pin"><p class="wrap" id="creed">Every game starts as a mess. We push the pieces around, break it, and push them around again, until one move feels so good that you have to make another.</p></div>
-</section>
-
-<section class="idea gold">
-  <div class="wrap"><div><h2>Pick it up<br>in seconds.</h2><p>If a game needs a manual, it isn't finished. The first move should explain the second.</p></div></div>
-</section>
-<section class="idea blue">
-  <div class="wrap"><div><h2>Think your<br>way out.</h2><p>Every problem has an answer you can find. When you get stuck, it should be a good kind of stuck.</p></div></div>
-</section>
-<section class="idea pink">
-  <div class="wrap"><div><h2>Feel<br>every tap.</h2><p>Weight, sound and a bit of bounce. We'll spend a day on a single tap if the tap deserves it.</p></div></div>
-</section>
-
 <!-- One <article class="card"> for each game. Add another and the grid makes room. -->
-<section class="shelf ink" id="games">
+<section class="shelf" id="games">
   <div class="wrap">
-    <h2>What we're<br>making.</h2>
+    <h2>Our games</h2>
     <div class="games">
       <article class="card truck">
         <div class="scene" aria-hidden="true">
@@ -73,21 +59,27 @@
         <div class="foot"><span>Coming soon to Google Play</span><a href="blind-spot/">Go on a mission<span class="hide"> in Blind Spot</span></a></div>
       </article>
     </div>
-    <p class="next">And there's plenty of room on this shelf.</p>
   </div>
 </section>
 
-<section class="contact gold" id="contact">
+<section class="studio" id="studio">
   <div class="wrap">
-    <h2>Say hello.</h2>
-    <p>Bugs, ideas, fan mail, business. It all comes to the same place.</p>
+    <h2>The studio</h2>
+    <p>QuickSort Studios is an independent game studio. We like games that are easy to pick up, fair, and good to touch, and we keep working on each one until it gets there.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Bugs, ideas, fan mail, business. Write any time.</p>
     <a class="mail" href="mailto:quicksortstudios@gmail.com">quicksortstudios<wbr>@gmail.com</a>
     <button class="btn" id="copy" type="button">Copy address</button>
   </div>
 </section>
 </main>
 
-<footer class="ink"><div class="wrap">
+<footer><div class="wrap">
   <span>© 2026 QuickSort Studios</span>
   <span>Truck Sort is for players aged 13 and over.</span>
   <nav aria-label="Privacy policies"><a href="truck-sort/privacy/">Truck Sort privacy</a><a href="blind-spot/privacy/">Blind Spot privacy</a></nav>
