@@ -1,39 +1,31 @@
 'use strict';
 {
-const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover:hover)').matches;
 
-/* The studio's name arrives in the wrong order and is put right by an actual quicksort. */
-const word=$('.sort'),letters=[...word.textContent].map((l,i)=>{const b=document.createElement('b');b.textContent=l;b.at=i;return b});
-word.replaceChildren(...letters);
-function steps(order){ // The swaps that sort it, in turn.
-  const a=[...order],out=[],swap=(i,j)=>{if(i!==j){[a[i],a[j]]=[a[j],a[i]];out.push([i,j])}};
-  (function sort(lo,hi){if(lo>=hi)return;swap(lo+hi>>1,hi);let k=lo;for(let i=lo;i<hi;i++)if(a[i]<a[hi])swap(i,k++);swap(k,hi);sort(lo,k-1);sort(k+1,hi)})(0,a.length-1);
-  return out}
-let busy=false;
-async function sortName(){
-  if(busy||calm.matches)return;busy=true;
-  const n=letters.length,left=letters.map(b=>b.offsetLeft),wide=letters.map(b=>b.offsetWidth);
-  let order=[...Array(n).keys()];do order.sort(()=>Math.random()-.5);while(order.every((v,i)=>v===i));
-  // Letters differ in width, so lay each order out from the left.
-  const place=o=>{const x=[];let at=left[0];for(const v of o){x[v]=at-left[v];at+=wide[v]}return x};
-  let x=place(order);letters.forEach((b,i)=>b.style.transform=`translateX(${x[i]}px)`);
-  await new Promise(r=>setTimeout(r,350));
-  for(const [i,j] of steps(order)){
-    [order[i],order[j]]=[order[j],order[i]];const to=place(order),up=order[i],under=order[j],high=wide[0]*.42;
-    await Promise.all(letters.map((b,k)=>{if(to[k]===x[k])return;const y=k===up?-high:k===under?high*.55:0,m=(to[k]+x[k])/2;
-      b.style.transform=`translateX(${to[k]}px)`;
-      return b.animate([{transform:`translateX(${x[k]}px)`},{transform:`translate(${m}px,${y}px)`},{transform:`translateX(${to[k]}px)`}],{duration:210,easing:'ease-in-out'}).finished}));
-    x=to}
-  letters.forEach(b=>b.style.transform='');busy=false}
-document.fonts.load('800 100px Baloo').then(sortName);
-$('#name').onclick=sortName;
+/* The blocks draw the studio's name, so they need its typeface first. */
+document.fonts.load('900 40px Anybody').catch(()=>{}).then(()=>{if(Blocks.start($('#blocks'),$$('main>section')))document.documentElement.classList.add('gl')});
+
+/* The creed lights up word by word as you scroll through it. */
+const creed=$('#creed'),mess=$('.mess');
+const words=creed.textContent.split(' ').map(w=>{const s=document.createElement('span');s.textContent=w;return s});
+creed.replaceChildren(...words.flatMap(w=>[w,' ']));
+const read=()=>{const r=mess.getBoundingClientRect(),p=(innerHeight*.35-r.top)/(r.height-innerHeight*.9)*(words.length+4);words.forEach((w,i)=>w.style.setProperty('--v',calm?1:Math.min(1,Math.max(0,(p-i)/4))))};
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
+
+/* Headings open out, and cards stand up, when they arrive. */
+if(!calm){const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}),{threshold:.25});$$('h2,.card').forEach(e=>{e.classList.add('wait');seen.observe(e)})}
+
+/* Cards tilt under the pointer, and buttons lean towards it. */
+if(hover&&!calm){
+  for(const c of $$('.card')){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')})}
+  for(const b of $$('.btn')){b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''}}
 
 /* The spy's rooftop. The camera, and the eye in the title, follow the pointer. */
-const city=new Night.City($('#night'),{place:0,focus:w=>w>520?.68:.5,ground:.2,moon:.75}),card=$('.spy'),iris=$('#iris');
-card.onpointermove=e=>{
-  const r=card.getBoundingClientRect(),o=iris.ownerSVGElement.getBoundingClientRect();city.look(e.clientX-r.left,e.clientY-r.top);
-  const a=Math.atan2(e.clientY-o.top-o.height/2,e.clientX-o.left-o.width/2),d=Math.min(13,Math.hypot(e.clientX-o.left-o.width/2,e.clientY-o.top-o.height/2)/6);iris.setAttribute('transform',`translate(${Math.cos(a)*d} ${Math.sin(a)*d})`)};
-card.onpointerleave=()=>{city.look(null);iris.removeAttribute('transform')};
+const card=$('.spy'),iris=$('#iris'),city=new Night.City($('#night'),{place:0,focus:w=>w>520?.68:.5,ground:.2,moon:.75});
+card.addEventListener('pointermove',e=>{
+  const r=card.getBoundingClientRect(),o=iris.ownerSVGElement.getBoundingClientRect(),x=e.clientX-o.left-o.width/2,y=e.clientY-o.top-o.height/2;city.look(e.clientX-r.left,e.clientY-r.top);
+  const a=Math.atan2(y,x),d=Math.min(13,Math.hypot(x,y)/6);iris.setAttribute('transform',`translate(${Math.cos(a)*d} ${Math.sin(a)*d})`)});
+card.addEventListener('pointerleave',()=>{city.look(null);iris.removeAttribute('transform')});
 
 const copy=$('#copy');
 copy.onclick=async()=>{try{await navigator.clipboard.writeText('quicksortstudios@gmail.com');copy.textContent='Copied'}catch{copy.textContent="Couldn't copy, sorry"}setTimeout(()=>copy.textContent='Copy address',2200)};

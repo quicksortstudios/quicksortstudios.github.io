@@ -4,63 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QuickSort Studios</title>
-<meta name="description" content="QuickSort Studios makes puzzle games for Android: Truck Sort, a tile puzzle with a painted truck, and Blind Spot, a spy Minesweeper. Both are coming soon to Google Play.">
-<meta name="theme-color" content="#ffc526">
+<meta name="description" content="QuickSort Studios is an independent game studio. We make games out of small, satisfying moves.">
+<meta name="theme-color" content="#150b36">
 <meta property="og:title" content="QuickSort Studios">
-<meta property="og:description" content="Puzzle games for Android: Truck Sort and Blind Spot. Coming soon to Google Play.">
+<meta property="og:description" content="An independent game studio. We make games out of small, satisfying moves.">
 <meta property="og:image" content="https://quicksortstudios.github.io/img/share.jpg">
 <meta property="og:url" content="https://quicksortstudios.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="truck-sort/art/wheel_0.webp">
-<link rel="preload" href="fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#games">Skip to the games</a>
-<header>
-  <h1 id="name" aria-label="QuickSort Studios"><span class="sort" aria-hidden="true">QuickSort</span> <span aria-hidden="true">Studios</span></h1>
-  <p>We make puzzle games for Android. One has a truck in it, the other has a spy.</p>
+<a class="skip" href="#games">Skip to our games</a>
+<canvas id="blocks" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="30" height="30">QuickSort Studios</a>
+  <nav aria-label="Main"><a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a></nav>
 </header>
 
-<main>
-<section class="games" id="games" aria-label="Our games">
-  <article class="card truck">
-    <div class="scene" aria-hidden="true">
-      <i class="sun"></i>
-      <i class="layer far"></i><i class="layer mid"></i><i class="layer near"></i><i class="ground"></i><i class="layer side"></i><i class="road"></i>
-      <div class="rig"><img class="body" src="truck-sort/art/truck_0.webp" alt=""><img class="wheel" src="truck-sort/art/wheel_0.webp" alt=""><img class="wheel" src="truck-sort/art/wheel_0.webp" alt=""><img class="wheel" src="truck-sort/art/wheel_0.webp" alt=""></div>
-    </div>
-    <div class="say">
-      <h2 class="logo" aria-label="Truck Sort"><img src="truck-sort/img/logo_sort.webp" alt=""><img class="spin" src="truck-sort/img/logo_wheel.webp" alt=""><img src="truck-sort/img/logo_truck.webp" alt=""></h2>
-      <p>Sort the tiles, fill the tubes and get your truck looking mint.</p>
-    </div>
-    <div class="foot"><span>Coming soon to Google Play</span><a href="truck-sort/">Play the demo<span class="hide"> of Truck Sort</span></a></div>
-  </article>
-
-  <article class="card spy">
-    <canvas class="scene" id="night" aria-hidden="true"></canvas>
-    <div class="say">
-      <h2 class="mark" aria-label="Blind Spot"><span>BLIND</span><span>SP<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#0b1524" stroke="#fff" stroke-width="10"/><g id="iris"><circle cx="50" cy="50" r="25" fill="#ff3b4e"/><circle cx="50" cy="50" r="11" fill="#05080f"/><circle cx="58" cy="42" r="5" fill="#fff"/></g></svg>T</span></h2>
-      <p>Minesweeper, but the mines are cameras. Take the files and get out unseen.</p>
-    </div>
-    <div class="foot"><span>Coming soon to Google Play</span><a href="blind-spot/">Go on a mission<span class="hide"> in Blind Spot</span></a></div>
-  </article>
+<main id="top">
+<section class="hero ink">
+  <h1>QuickSort Studios</h1>
+  <div class="wrap">
+    <p class="big">We make games out of small, satisfying moves.</p>
+    <a class="btn" href="#games">See our games</a>
+  </div>
 </section>
 
-<section class="contact" id="contact">
-  <h2>Give us a shout.</h2>
-  <p>Bugs, ideas, fan mail. We're all ears, whichever game it's about.</p>
-  <a class="mail" href="mailto:quicksortstudios@gmail.com">quicksortstudios<wbr>@gmail.com</a>
-  <button id="copy" type="button">Copy address</button>
+<section class="mess ink" id="studio">
+  <div class="pin"><p class="wrap" id="creed">Every game starts as a mess. We push the pieces around, break it, and push them around again, until one move feels so good that you have to make another.</p></div>
+</section>
+
+<section class="idea gold">
+  <div class="wrap"><div><h2>Pick it up<br>in seconds.</h2><p>If a game needs a manual, it isn't finished. The first move should explain the second.</p></div></div>
+</section>
+<section class="idea blue">
+  <div class="wrap"><div><h2>Think your<br>way out.</h2><p>Every problem has an answer you can find. When you get stuck, it should be a good kind of stuck.</p></div></div>
+</section>
+<section class="idea pink">
+  <div class="wrap"><div><h2>Feel<br>every tap.</h2><p>Weight, sound and a bit of bounce. We'll spend a day on a single tap if the tap deserves it.</p></div></div>
+</section>
+
+<!-- One <article class="card"> for each game. Add another and the grid makes room. -->
+<section class="shelf ink" id="games">
+  <div class="wrap">
+    <h2>What we're<br>making.</h2>
+    <div class="games">
+      <article class="card truck">
+        <div class="scene" aria-hidden="true">
+          <i class="sun"></i>
+          <i class="layer far"></i><i class="layer mid"></i><i class="layer near"></i><i class="ground"></i><i class="layer side"></i><i class="road"></i>
+          <div class="rig"><img class="body" src="truck-sort/art/truck_0.webp" alt="" loading="lazy"><img class="wheel" src="truck-sort/art/wheel_0.webp" alt="" loading="lazy"><img class="wheel" src="truck-sort/art/wheel_0.webp" alt="" loading="lazy"><img class="wheel" src="truck-sort/art/wheel_0.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="say">
+          <h3 class="logo" aria-label="Truck Sort"><img src="truck-sort/img/logo_sort.webp" alt="" loading="lazy"><img class="spin" src="truck-sort/img/logo_wheel.webp" alt="" loading="lazy"><img src="truck-sort/img/logo_truck.webp" alt="" loading="lazy"></h3>
+          <p>Sort the tiles, fill the tubes and get your truck looking mint.</p>
+        </div>
+        <div class="foot"><span>Coming soon to Google Play</span><a href="truck-sort/">Play the demo<span class="hide"> of Truck Sort</span></a></div>
+      </article>
+      <article class="card spy">
+        <canvas class="scene" id="night" aria-hidden="true"></canvas>
+        <div class="say">
+          <h3 class="mark" aria-label="Blind Spot"><span>BLIND</span><span>SP<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#0b1524" stroke="#fff" stroke-width="10"/><g id="iris"><circle cx="50" cy="50" r="25" fill="#ff3b4e"/><circle cx="50" cy="50" r="11" fill="#05080f"/><circle cx="58" cy="42" r="5" fill="#fff"/></g></svg>T</span></h3>
+          <p>Minesweeper, but the mines are cameras. Take the files and get out unseen.</p>
+        </div>
+        <div class="foot"><span>Coming soon to Google Play</span><a href="blind-spot/">Go on a mission<span class="hide"> in Blind Spot</span></a></div>
+      </article>
+    </div>
+    <p class="next">And there's plenty of room on this shelf.</p>
+  </div>
+</section>
+
+<section class="contact gold" id="contact">
+  <div class="wrap">
+    <h2>Say hello.</h2>
+    <p>Bugs, ideas, fan mail, business. It all comes to the same place.</p>
+    <a class="mail" href="mailto:quicksortstudios@gmail.com">quicksortstudios<wbr>@gmail.com</a>
+    <button class="btn" id="copy" type="button">Copy address</button>
+  </div>
 </section>
 </main>
 
-<footer>
+<footer class="ink"><div class="wrap">
   <span>© 2026 QuickSort Studios</span>
   <span>Truck Sort is for players aged 13 and over.</span>
   <nav aria-label="Privacy policies"><a href="truck-sort/privacy/">Truck Sort privacy</a><a href="blind-spot/privacy/">Blind Spot privacy</a></nav>
-</footer>
-<script src="blind-spot/night.js"></script>
-<script src="home.js"></script>
+</div></footer>
+<script src="blind-spot/night.js" defer></script>
+<script src="blocks.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>
