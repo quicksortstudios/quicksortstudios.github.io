@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truck Sort, a tile puzzle by QuickSort Studios</title>
+<meta name="description" content="Truck Sort is a tile puzzle for Android with a truck you can do up yourself. Play a puzzle here. Coming soon to Google Play.">
+<meta name="theme-color" content="#3f6fe0">
+<meta property="og:title" content="Truck Sort">
+<meta property="og:description" content="Sort the tiles, fill the tubes and get your truck looking mint. Coming soon to Google Play.">
+<meta property="og:image" content="https://quicksortstudios.github.io/truck-sort/img/share.jpg">
+<meta property="og:url" content="https://quicksortstudios.github.io/truck-sort/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="../fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/truck_0.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the puzzle</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="art/wheel_0.webp" alt="" width="34" height="34">QuickSort Studios</a>
+  <nav aria-label="Main">
+    <a href="#play">Play</a><a href="#garage">Garage</a><a href="#places">Places</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sounds"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+</header>
+
+<main id="top">
+<section class="drive" id="drive" aria-label="Introduction">
+  <div class="stage">
+    <canvas id="road" aria-hidden="true"></canvas>
+    <div class="chapter on"><h1 class="logo" aria-label="Truck Sort"><img src="img/logo_sort.webp" alt=""><img class="spin" src="img/logo_wheel.webp" alt=""><img src="img/logo_truck.webp" alt=""></h1><p>Sort the tiles, fill the tubes and get your truck looking mint. Scroll to put your foot down.</p></div>
+    <div class="chapter"><h2>A puzzle that goes places.</h2><p>Fourteen of them, from green fields to a moon base.</p></div>
+    <div class="chapter"><h2>Easy to pick up. Hard to park.</h2><p>One more level before bed, then it's half past one.</p></div>
+    <div class="chapter"><h2>And the road never runs out.</h2><p>There's always another level. Coming soon to Google Play.</p></div>
+    <button class="honk" id="honk" type="button" aria-label="Honk the horn"><span>Give it a honk</span></button>
+    <div class="route" aria-hidden="true"><i></i><b></b></div>
+  </div>
+</section>
+
+<section class="play" id="play">
+  <div class="wrap two">
+    <div>
+      <h2 class="rise">Go on, have a go.</h2>
+      <p>Tap a tube to pick up the top tiles, then tap another to drop them. They'll only land on a match or in an empty tube. Get every colour together and you're sorted.</p>
+      <p class="tally" id="tally" role="status">Puzzle 1. No moves yet.</p>
+      <div class="row"><button class="btn dark" id="undo" type="button">Undo</button><button class="btn dark" id="fresh" type="button">New puzzle</button></div>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section class="twists">
+  <div class="wrap">
+    <h2 class="rise">It's not all plain sailing.</h2>
+    <div class="phones">
+      <figure><img src="img/twists.webp" width="720" height="1215" loading="lazy" alt="A level with a goat standing on a tube and two tiles tied by a kite string"><figcaption><strong>Goats.</strong> They'll plonk themselves on a tube and won't budge till they fancy it.</figcaption></figure>
+      <figure><img src="img/rush.webp" width="720" height="1215" loading="lazy" alt="A rush level with 56 seconds on the clock"><figcaption><strong>Rush hour.</strong> The clock's ticking, so get a shift on.</figcaption></figure>
+      <figure><img src="img/night.webp" width="720" height="1215" loading="lazy" alt="A hard level with muddy tiles and a locked tube"><figcaption><strong>Proper head-scratchers.</strong> Mud, locks and kite strings, all at once.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="garage" id="garage">
+  <div class="wrap">
+    <div class="head"><h2 class="rise">Do up your truck.</h2>
+    <p>There are 255 paints, wheels, roof toppers, lights and horns. You buy them with coins you earn by playing, never with real money.</p></div>
+  </div>
+  <canvas id="bay" role="img" aria-label="A painted truck in the garage"></canvas>
+  <div class="wrap"><div class="picks" id="picks" role="group" aria-label="Choose a truck"></div></div>
+</section>
+
+<section class="places" id="places">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="wrap over"><h2 class="rise">Fourteen stops. Where to?</h2></div>
+  <div class="stops" id="stops" role="group" aria-label="Choose a place"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="rise">Give us a shout.</h2>
+    <p>Bugs, ideas, fan mail. We're all ears.</p>
+    <a class="mail" href="mailto:quicksortstudios@gmail.com">quicksortstudios<wbr>@gmail.com</a>
+    <button class="btn" id="copy" type="button">Copy address</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wheels" id="wheels" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <span>© 2026 QuickSort Studios</span><span>Truck Sort is for players aged 13 and over.</span><a href="../blind-spot/">Our other game: Blind Spot</a><a href="privacy/">Privacy policy</a>
+  </div>
+</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="site.js"></script>
+</body>
+</html>

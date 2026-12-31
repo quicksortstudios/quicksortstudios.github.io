@@ -1,0 +1,83 @@
+@font-face{font-family:Baloo;src:url(fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Chakra;src:url(fonts/chakra-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1c1042;--gold:#ffc526;--edge:clamp(1rem,3vw,2.5rem);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gold);color:var(--ink);font:500 1.125rem/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 9px var(--ink);border-radius:12px}
+.skip{position:fixed;left:1rem;top:-6rem;z-index:9;background:#fff;color:var(--ink);padding:.7rem 1rem;border-radius:12px}.skip:focus{top:1rem}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* The name is the full width of the page, and sorts itself. */
+header{padding:max(clamp(1rem,2.4vw,2rem),env(safe-area-inset-top)) var(--edge) clamp(1.1rem,2.2vw,1.8rem)}
+h1{font:800 12.25vw/.92 Baloo,system-ui,sans-serif;letter-spacing:-.035em;white-space:nowrap;margin-left:-.04em}
+h1 b{display:inline-block;font-weight:inherit;will-change:transform}
+header p{font-size:clamp(1.1rem,1.7vw,1.5rem);font-weight:600;margin-top:.2em}
+
+.games{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,1.6vw,1.5rem);padding:0 var(--edge)}
+.card{position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,calc(100svh - 13vw - 5rem),860px);color:#fff;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+.say{padding:clamp(1.2rem,5cqw,2.4rem) clamp(1.2rem,5cqw,2.4rem) 0}
+.say p{font-size:clamp(1.12rem,3.4cqw,1.45rem);font-weight:600;line-height:1.35;max-width:21em}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1rem;padding:0 clamp(1.2rem,5cqw,2.4rem) clamp(1.1rem,4cqw,1.9rem);font-weight:600}
+.foot a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.5rem;font-weight:700;text-decoration:none;transition:translate .15s,background .2s,box-shadow .15s}
+.foot a::after{content:"";position:absolute;inset:0}
+.foot a:focus-visible{outline-offset:4px}
+
+/* Truck Sort: a painted truck on the mountain road. */
+.truck{--u:clamp(1.9px,.52cqw,3.1px);--floor:21%;border-radius:34px;background:#3f6fe0}
+.truck .scene{background:linear-gradient(#3f6fe0,#9cc8ff 50%,#ffe1ec 74%)}
+.truck i{position:absolute;display:block}
+.sun{right:14%;top:33%;width:calc(var(--u)*46);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 calc(var(--u)*9) #ffffff40,0 0 0 calc(var(--u)*20) #ffffff26}
+.layer{--w:calc(var(--u)*411);left:0;width:calc(100% + var(--w));bottom:calc(var(--floor) - var(--u)*10);height:calc(var(--u)*172.5);background-size:var(--w) 100%;animation:roll var(--s) linear infinite}
+@keyframes roll{to{transform:translateX(calc(var(--w)*-1))}}
+.far{background-image:url(truck-sort/art/karakoram_far.webp);--s:150s}.mid{background-image:url(truck-sort/art/karakoram_mid.webp);--s:52s}
+.near{background-image:url(truck-sort/art/karakoram_near.webp);--s:28s}.side{background-image:url(truck-sort/art/karakoram_side.webp);--s:14s}
+.ground{left:0;right:0;bottom:0;height:var(--floor);background:#9cb7a0}
+.road{inset:auto 0 0;height:calc(var(--floor) - var(--u)*11);background:#454667;border-top:calc(var(--u)*4) solid #fff4d6}
+.rig{position:absolute;--g:calc(min(84cqw,50svh,430px)/420);width:calc(var(--g)*420);height:0;left:50%;margin-left:calc(var(--g)*-210);bottom:calc(var(--floor) - var(--u)*20);animation:bump .5s ease-in-out infinite alternate}
+.rig::before{content:"";position:absolute;left:2%;width:96%;height:calc(var(--g)*18);top:calc(var(--g)*-9);border-radius:50%;background:#0a042055}
+@keyframes bump{to{translate:0 -1.5px}}
+.rig img{position:absolute}.rig .body{left:calc(var(--g)*-20);bottom:0;width:calc(var(--g)*460)}
+.wheel{width:calc(var(--g)*65.2);bottom:calc(var(--g)*-2.6);left:calc(var(--g)*43.4);animation:spin 1.3s linear infinite}
+.wheel:nth-of-type(3){left:calc(var(--g)*113.4)}.wheel:nth-of-type(4){left:calc(var(--g)*301.4)}
+@keyframes spin{to{rotate:360deg}}
+.logo{position:relative;width:clamp(150px,min(34cqw,23svh),260px);aspect-ratio:888/690;margin-left:-.3rem}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo .spin{inset:auto;left:39.89%;top:69.89%;width:27.5%;height:auto;translate:-50% -50%;animation:spin 5s linear infinite}
+.truck .say p{max-width:17.6em;margin-top:.7rem;padding:.6rem 1rem;border-radius:18px;background:var(--ink);width:fit-content}
+.truck .foot a{border-radius:18px;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #b67400}
+.truck:hover .foot a{translate:0 -3px;box-shadow:0 9px 0 #b67400}
+
+/* Blind Spot: cut corners and neon, as in the game. */
+.spy{--c:28px;background:#05080f;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.mark{font:700 clamp(3.1rem,min(17cqw,12svh),7rem)/.86 Chakra,sans-serif;width:fit-content;color:transparent;background:linear-gradient(90deg,#fff 83%,#ff3b4e 83%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #38ddff99);padding:.06em .04em .06em 0}
+.mark span{display:flex;align-items:center;justify-content:space-between}.mark svg{width:.8em;height:.8em;margin:0 .01em}
+.spy .say p{max-width:15.5em;margin-top:1rem;color:#e2f1ff;text-shadow:0 1px 12px #05080f}
+.spy .foot a{background:#38ddff;color:#05080f;clip-path:none;--k:12px;background:linear-gradient(135deg,transparent 8.5px,#38ddff 9px) left/51% 100% no-repeat,linear-gradient(-45deg,transparent 8.5px,#38ddff 9px) right/51% 100% no-repeat}
+.spy:hover .foot a{translate:0 -3px;filter:brightness(1.15)}
+.spy .foot a:focus-visible{outline-color:#fff;box-shadow:none;border-radius:0}
+
+.contact{text-align:center;padding:clamp(4rem,9vw,8rem) var(--edge)}
+.contact h2{font:800 clamp(3rem,10vw,8.5rem)/.95 Baloo,sans-serif;letter-spacing:-.025em}
+.contact p{font-size:1.25rem;margin-top:.8rem}
+.mail{display:block;width:fit-content;max-width:100%;margin:1.8rem auto 1.6rem;font:800 clamp(1.45rem,4.2vw,3.2rem)/1.15 Baloo,sans-serif;color:#b0062c;text-decoration-thickness:.08em;text-underline-offset:.16em}
+.mail:hover{color:var(--ink)}
+.contact button{min-height:52px;padding:.7rem 1.6rem;border-radius:18px;font-weight:700;background:var(--ink);color:#fff;box-shadow:0 6px 0 #0a0420;transition:translate .12s,box-shadow .12s}
+.contact button:active{translate:0 6px;box-shadow:0 0 0 #0a0420}
+
+footer{background:var(--ink);color:#fff4d6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--edge) max(1.6rem,env(safe-area-inset-bottom));font-size:1rem}
+footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}footer a{color:var(--gold);padding:.35rem 0}
+
+@media(max-width:760px){
+  h1{font-size:21vw;white-space:normal;line-height:.8}h1>span{display:block}h1>.sort{margin-bottom:.02em}
+  header p{margin-top:.7em}
+  .games{grid-template-columns:1fr}.card{height:clamp(500px,76svh,620px)}
+  .truck{--u:2px}
+  footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:350px){.say p{font-size:1.05rem}.foot{flex-direction:column;align-items:stretch;gap:.4rem}.foot a{justify-content:center}.truck{--floor:27%}}

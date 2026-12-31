@@ -1,5 +1,5 @@
-@font-face{font-family:Baloo;src:url(fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Baloo;src:url(../fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{--ink:#1c1042;--gold:#ffc526;--cream:#fff4d6;--red:#e0123a;--teal:#07575c;--night:#170c38;color-scheme:light;
  --pop:cubic-bezier(.3,1.5,.5,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .chapter{position:absolute;left:max(1.25rem,calc(50vw - 620px));top:clamp(92px,15svh,170px);width:min(46rem,100% - 2.5rem);color:#fff;visibility:hidden;opacity:0;translate:0 -36px;transition:opacity .35s,translate .5s var(--out),visibility 0s .35s}
 .chapter.on{visibility:visible;opacity:1;translate:0 0;transition:opacity .5s .12s,translate .9s .12s var(--out)}
 .chapter.next{translate:0 60px}
-.chapter h1,.chapter h2:not(.logo){text-shadow:0 .05em 0 var(--ink)}
+.chapter h2:not(.logo){text-shadow:0 .05em 0 var(--ink)}
 .chapter p{font-size:clamp(1.05rem,1.45vw,1.25rem);font-weight:600;width:fit-content;max-width:25rem;padding:.75rem 1.15rem;border-radius:18px;background:var(--ink)}
 .logo{position:relative;width:min(400px,44svh,78vw);aspect-ratio:888/690;margin-left:-.1em}
 .logo img{position:absolute;inset:0;width:100%;height:100%}
@@ -45,8 +45,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .honk{position:absolute;border-radius:30px;touch-action:manipulation}
 .honk span{position:absolute;left:34%;top:19%;translate:-50% -50%;background:#fff;color:var(--ink);font-weight:700;font-size:1rem;padding:.5rem 1rem;border-radius:99px;white-space:nowrap;scale:0;transition:scale .3s var(--pop)}
 .honk:hover span,.honk:focus-visible span,.honk.hint span{scale:1}
-@media(max-height:520px) and (orientation:landscape){.chapter{top:78px;width:min(20rem,42vw)}.chapter h1,.chapter h2:not(.logo){font-size:clamp(1.7rem,9.500svh,2.6rem)}.chapter p{font-size:.95rem;padding:.5rem .8rem;margin-top:.7rem}.logo{width:44svh}.places{min-height:430px}}
-@media(max-height:740px) and (max-width:700px) and (orientation:portrait){.chapter{top:86px}.chapter h1,.chapter h2:not(.logo){font-size:2.3rem}.logo{width:29svh}.chapter p{font-size:1rem;padding:.55rem .9rem;margin-top:.7rem}}
+@media(max-height:520px) and (orientation:landscape){.chapter{top:78px;width:min(20rem,42vw)}.chapter h2:not(.logo){font-size:clamp(1.7rem,9.500svh,2.6rem)}.chapter p{font-size:.95rem;padding:.5rem .8rem;margin-top:.7rem}.logo{width:44svh}.places{min-height:430px}}
+@media(max-height:740px) and (max-width:700px) and (orientation:portrait){.chapter{top:86px}.chapter h2:not(.logo){font-size:2.3rem}.logo{width:29svh}.chapter p{font-size:1rem;padding:.55rem .9rem;margin-top:.7rem}}
 .route{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50%;width:min(340px,60vw);height:8px;border-radius:9px;background:#ffffff45}
 .route b{position:absolute;inset:0 auto 0 0;width:100%;border-radius:9px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -133,3 +133,4 @@ footer{background:var(--night);color:var(--cream)}
 .js .rise.wait .w>span{transform:translateY(112%) rotate(5deg)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 html:not(.js) .drive{height:100vh}html:not(.js) .honk,html:not(.js) .route{display:none}
+@media(max-width:350px){.bar nav{display:none}}
