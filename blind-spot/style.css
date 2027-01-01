@@ -27,8 +27,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:linear-gradient(#05080f,#0a1d36 45%,#155a7d)}
 .hero canvas,.cities canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(84px,17svh,190px)}
-.mark{font-size:clamp(4.2rem,min(12vw,21svh),10.5rem);line-height:.86;color:transparent;background:linear-gradient(90deg,#fff 83%,var(--red) 83%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px #38ddffa0);padding:.05em .04em .05em 0}
+.mark{text-transform:uppercase;font-size:clamp(4.2rem,min(12vw,21svh),10.5rem);line-height:.86;color:transparent;background:linear-gradient(90deg,#fff 83%,var(--red) 83%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px #38ddffa0);padding:.05em .04em .05em 0}
 .mark span{display:flex;align-items:center;justify-content:space-between}.mark svg{width:.8em;height:.8em}
+/* The real "o" behind the eye, for search engines. The gradient shows through any text inside .mark, so it has no size. */
+.mark i{position:absolute;font-size:0}
 .hero p{max-width:min(25rem,46vw);text-shadow:0 0 14px #05080f,0 1px 3px #05080f}
 .hero .lead{font:700 clamp(1.5rem,2.6vw,2.2rem)/1.2 Chakra,sans-serif;margin-top:1.2rem}
 .hero .lead+p{margin-top:.5rem}

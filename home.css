@@ -71,8 +71,10 @@ h2{font:800 clamp(1.7rem,2.6vw,2.4rem)/1.15 Anybody,system-ui,sans-serif}
 
 /* Blind Spot: cut corners and neon, as in the game. */
 .spy{--c:28px;background:#05080f;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
-.mark{font:700 clamp(3.1rem,min(17cqw,12svh),7rem)/.86 Chakra,sans-serif;width:fit-content;color:transparent;background:linear-gradient(90deg,#fff 83%,#ff3b4e 83%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #38ddff99);padding:.06em .04em .06em 0}
+.mark{text-transform:uppercase;font:700 clamp(3.1rem,min(17cqw,12svh),7rem)/.86 Chakra,sans-serif;width:fit-content;color:transparent;background:linear-gradient(90deg,#fff 83%,#ff3b4e 83%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #38ddff99);padding:.06em .04em .06em 0}
 .mark span{display:flex;align-items:center;justify-content:space-between}.mark svg{width:.8em;height:.8em;margin:0 .01em}
+/* The real "o" behind the eye, for search engines. The gradient shows through any text inside .mark, so it has no size. */
+.mark i{position:absolute;font-size:0}
 .spy .say p{max-width:15.5em;margin-top:1rem;color:#e2f1ff;text-shadow:0 1px 12px #05080f}
 .spy .foot a{background:#38ddff;color:#05080f;clip-path:none;--k:12px;background:linear-gradient(135deg,transparent 8.5px,#38ddff 9px) left/51% 100% no-repeat,linear-gradient(-45deg,transparent 8.5px,#38ddff 9px) right/51% 100% no-repeat}
 .spy:hover .foot a{translate:0 -3px;filter:brightness(1.15)}
